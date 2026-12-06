@@ -32,7 +32,7 @@
 
 在线打开：<https://xiangjiawei1234-prog.github.io/kaoyan-english/reading/>
 
-离线使用：下载 [`reading/index.html`](reading/index.html) 后双击即可。文件约 4.7 MB，首次打开可能需要一两秒解析。推荐使用最新版 Chrome / Edge / Safari / Firefox；部分布局依赖 `:has()` 与 `color-mix()`，旧版浏览器可能显示不完整。
+离线使用：下载 [`reading/index.html`](reading/index.html)，或到 [reading-v1.0.0](https://github.com/xiangjiawei1234-prog/kaoyan-english/releases/tag/reading-v1.0.0) 下载单文件 HTML，双击即可。文件约 4.7 MB，首次打开可能需要一两秒解析。推荐使用最新版 Chrome / Edge / Safari / Firefox；部分布局依赖 `:has()` 与 `color-mix()`，旧版浏览器可能显示不完整。
 
 ## 背单词
 
@@ -49,7 +49,7 @@
 
 在线使用：<https://xiangjiawei1234-prog.github.io/kaoyan-english/>
 
-离线下载：到 [Releases](https://github.com/xiangjiawei1234-prog/kaoyan-english/releases/latest) 下载 zip，解压后双击 `index.html`。该 zip 为背单词应用离线包；精读页请直接下载 `reading/index.html`。
+离线下载：到 [v1.4.1](https://github.com/xiangjiawei1234-prog/kaoyan-english/releases/tag/v1.4.1) 下载 zip，解压后双击 `index.html`。该 zip 为背单词应用离线包；精读页请到 [reading-v1.0.0](https://github.com/xiangjiawei1234-prog/kaoyan-english/releases/tag/reading-v1.0.0) 下载。
 
 ## 本地运行
 
@@ -76,6 +76,8 @@ manifest.webmanifest / sw.js 背单词 PWA 清单与离线缓存
 ```
 
 `sw.js` 的导航缓存仅作用于背单词应用壳；对 `reading/` 的请求直接放行，避免精读页被替换成背单词首页。
+
+两个应用使用独立版本号：背单词沿用 `v1.x` 标签，精读页使用 `reading-v1.x` 标签。
 
 ## 数据与隐私
 
