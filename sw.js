@@ -1,7 +1,7 @@
 /* 背单词网页 — 离线缓存（应用壳 + 考研/四级/六级/综合词库）
    整组发布：新版本在自己的缓存里完整下载后才等待启用；旧页面继续读旧缓存，
    不会出现 HTML/CSS/JS 来自不同版本的混用。 */
-const CACHE = "kaoyan-vocab-v80";
+const CACHE = "kaoyan-vocab-v81";
 const ASSETS = [
   "./",
   "./index.html",
@@ -40,6 +40,14 @@ self.addEventListener("message", (event) => {
   if (event.data && event.data.type === "SKIP_WAITING") self.skipWaiting();
 });
 
+/** reading/ 是同域的独立应用，不归背单词应用壳管理。 */
+function isReadingPage(pathname) {
+  const scope = self.registration && self.registration.scope;
+  if (!scope) return false;
+  const base = new URL("reading", scope).pathname;
+  return pathname === base || pathname.startsWith(base + "/");
+}
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
@@ -49,6 +57,8 @@ self.addEventListener("fetch", (event) => {
   // 只读本应用的当前版本缓存；不回退到别的缓存，也不逐文件后台覆盖。
   const current = caches.open(CACHE);
   if (req.mode === "navigate") {
+    // 放行独立应用，避免其导航被背单词应用壳替换。
+    if (isReadingPage(url.pathname)) return;
     // 页面导航固定读当前版本缓存中的 index.html，避免网络返回半新半旧的壳。
     event.respondWith(
       current.then((cache) => cache.match("./index.html")).then((hit) => hit || fetch(req))
