@@ -32,7 +32,7 @@
 
 在线打开：<https://xiangjiawei1234-prog.github.io/kaoyan-english/reading/>
 
-离线使用：下载 [`reading/index.html`](reading/index.html) 后双击即可。文件约 4.7 MB，首次打开可能需要一两秒解析。
+离线使用：下载 [`reading/index.html`](reading/index.html) 后双击即可。文件约 4.7 MB，首次打开可能需要一两秒解析。推荐使用最新版 Chrome / Edge / Safari / Firefox；部分布局依赖 `:has()` 与 `color-mix()`，旧版浏览器可能显示不完整。
 
 ## 背单词
 
